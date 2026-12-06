@@ -36,7 +36,7 @@ sequenceDiagram
     Customer->>WebApp: Confirm rental
     WebApp->>API: Submit rental request
     API->>API: Create temporary request with status Requested
-    API-->>WebApp: Request accepted; payment pending
+    API-->>WebApp: Request accepted and payment pending
     WebApp-->>Customer: Display payment pending message
     Note over API,DB: Temporary request exists in memory. No Rental database record is created yet.
 
