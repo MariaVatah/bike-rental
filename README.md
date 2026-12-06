@@ -14,7 +14,7 @@ Bike Rental is a simple system for renting bicycles. Customers can browse availa
 | Human roles | Customer, Operator |
 | External system | Payment Provider |
 | Main entity | Rental |
-| Lifecycle | Active, Completed |
+| Lifecycle | Requested, Active, Completed, Cancelled |
 | Main purpose | Bicycle rental |
 
 ## Business rules
