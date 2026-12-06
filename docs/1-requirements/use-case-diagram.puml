@@ -20,6 +20,6 @@ Customer --> UC3
 Operator --> UC3
 Operator --> UC4
 
-Payment --> UC2
+UC2 --> Payment
 
 @enduml
