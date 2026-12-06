@@ -7,6 +7,8 @@
 
 Bike Rental is a simple system for renting bicycles. Customers can browse available bicycles, rent a bicycle and return it. Operators can manage rentals and bicycle availability. The system uses an external Payment Provider to process payments.
 
+Without this system, customers would have to find available bicycles and arrange rentals manually, which takes more time and makes rental management difficult.
+
 ## Facts
 
 | Fact | Description |
