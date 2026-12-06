@@ -1,19 +1,21 @@
 # Bike Rental System
 
+**Student:** Maria Vatah  
+**Group:** IPZ-31
+
 ## System description
 
-Bike Rental is a simple system for renting bicycles.
-
-Customers can browse available bicycles, rent a bicycle and return it. Operators can manage rentals and bicycle availability.
+Bike Rental is a simple system for renting bicycles. Customers can browse available bicycles, rent a bicycle and return it. Operators can manage rentals and bicycle availability. The system uses an external Payment Provider to process payments.
 
 ## Facts
 
-- The system has two human roles: Customer and Operator.
-- Customers can browse available bicycles.
-- Customers can rent available bicycles.
-- Customers can return rented bicycles.
-- Operators manage rentals and bicycle availability.
-- The system uses an external Payment Provider.
+| Fact | Description |
+|---|---|
+| Human roles | Customer, Operator |
+| External system | Payment Provider |
+| Main entity | Rental |
+| Lifecycle | Active, Completed |
+| Main purpose | Bicycle rental |
 
 ## Business rules
 
