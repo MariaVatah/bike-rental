@@ -25,7 +25,6 @@ classDiagram
     class Rental {
         startDate
         endDate
-        price
         status: RentalStatus
     }
 
@@ -44,9 +43,9 @@ classDiagram
     }
 
     Customer "1" --> "0..*" Rental : makes
-    Bicycle "1" --> "0..*" Rental : is rented in
+    Bicycle "1" --> "0..*" Rental : is used in
     Operator "0..1" --> "0..*" Rental : manages
-    Rental "1" --> "0..1" Payment : has
+    Rental "1" --> "1" Payment : has
 ```
 
 ## 2. Entity Relationship Diagram (ERD)
@@ -77,9 +76,8 @@ erDiagram
         integer customer_id FK
         integer bicycle_id FK
         integer operator_id FK
-        date start_date
-        date end_date
-        real price
+        timestamp start_date
+        timestamp end_date
         text status
     }
 
@@ -87,26 +85,33 @@ erDiagram
         integer payment_id PK
         integer rental_id FK, UK
         real amount
-        date paid_at
+        timestamp paid_at
         boolean confirmed
     }
 
     CUSTOMERS ||--o{ RENTALS : makes
-    BICYCLES ||--o{ RENTALS : included_in
+    BICYCLES ||--o{ RENTALS : is_used_in
     OPERATORS o|--o{ RENTALS : manages
-    RENTALS ||--o| PAYMENTS : has
+    RENTALS ||--|| PAYMENTS : has
 ```
 
 ## 3. Mapping Table
 
 | Class diagram | ERD | Rule used |
 |---|---|---|
-| Customer | customers | A class becomes a table; a primary key is added. |
-| Operator | operators | A class becomes a table; a primary key is added. |
-| Bicycle | bicycles | A class becomes a table; simple attributes become columns. |
-| Rental | rentals | A one-to-many relationship is represented by a foreign key on the many side. |
-| Payment | payments | A one-to-zero-or-one relationship is represented by a foreign key with a UNIQUE constraint. |
-| RentalStatus | rentals.status | An enumeration becomes a column with a fixed list of allowed values. |
+| Customer | customers, customer_id PK | Class-to-table: each domain class becomes a table with a primary key. |
+| Operator | operators, operator_id PK | Class-to-table: each domain class becomes a table with a primary key. |
+| Bicycle | bicycles, bicycle_id PK | Class-to-table: each domain class becomes a table; simple attributes become columns. |
+| Rental | rentals, rental_id PK | Class-to-table: each domain class becomes a table with a primary key. |
+| Payment | payments, payment_id PK | Class-to-table: each domain class becomes a table with a primary key. |
+| Customer "1" --> "0..*" Rental | rentals.customer_id FK | One-to-many: the foreign key is placed on the many side. |
+| Bicycle "1" --> "0..*" Rental | rentals.bicycle_id FK | One-to-many: the foreign key is placed on the many side. |
+| Operator "0..1" --> "0..*" Rental | rentals.operator_id FK (nullable) | One-to-many: the foreign key is placed on the many side; it is nullable because the operator is optional for a rental. |
+| Rental "1" --> "1" Payment | payments.rental_id FK, UNIQUE | One-to-one: a foreign key with a UNIQUE constraint represents the relationship. |
+| Bicycle.hourlyRate | bicycles.hourly_rate REAL | A simple attribute becomes a typed column; camelCase is converted to snake_case. |
+| Rental.startDate, Rental.endDate | rentals.start_date, rentals.end_date TIMESTAMP | Simple attributes become typed columns. |
+| Payment.amount, Payment.paidAt, Payment.confirmed | payments.amount REAL, paid_at TIMESTAMP, confirmed BOOLEAN | Simple attributes become typed columns. |
+| Rental.status: RentalStatus | rentals.status TEXT | An enumeration becomes a column with a fixed list of allowed values. |
 
 ## 4. Rule That Keys Cannot Enforce
 
@@ -114,4 +119,4 @@ erDiagram
 
 This rule cannot be enforced by primary keys or foreign keys alone because bicycle availability depends on the current state of other rental records.
 
-**Where it is enforced:** The application checks bicycle availability before creating a rental. The availability check and rental creation must be performed in one transaction to prevent two customers from renting the same bicycle at the same time.
+**Where it is enforced:** The application checks that the selected bicycle has no active rental before creating a new rental. The availability check and rental creation are performed atomically in a transaction with appropriate locking or transaction isolation to prevent two customers from renting the same bicycle at the same time.
