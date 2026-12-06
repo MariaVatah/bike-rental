@@ -47,7 +47,6 @@ classDiagram
     Bicycle "1" --> "0..*" Rental : is rented in
     Operator "0..1" --> "0..*" Rental : manages
     Rental "1" --> "0..1" Payment : has
-    Rental --> RentalStatus : has status
 ```
 
 ## 2. Entity Relationship Diagram (ERD)
