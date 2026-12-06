@@ -11,3 +11,15 @@
 | What it produced | System description, business rules, PlantUML diagram, SVG diagram, use case specification and documentation |
 | How I checked | Compared the results with the Lab 1 instructions and checklist; checked the repository files and the generated diagram |
 | Result | The documentation and diagram were created, reviewed and updated according to the requirements |
+
+## Lab 2 — Structure and Data
+
+| Field | Content |
+|---|---|
+| Tool and model | ChatGPT, GPT-6 |
+| What existed before | Lab 2 assignment PDF, and the GitHub repository |
+| What I gave it | The Lab 2 instructions and the existing project documentation |
+| What I asked | To guide me step by step in preparing the class diagram and ERD according to the Lab 2 instructions, explain the requirements and help me identify and correct mistakes in my work |
+| What it produced | Explanations of the diagram requirements, examples of Mermaid code, feedback and suggested corrections to the class diagram, ERD, mapping table and business rule. I reviewed the suggestions and used them to improve my documentation |
+| How I checked | Compared my diagrams and documentation with the Lab 2 checklist and grading criteria; reviewed the suggested corrections and checked that the class names and business rules remained consistent with Lab 1 |
+| Result | The Lab 2 structure and data documentation was reviewed and updated according to the assignment requirements |
