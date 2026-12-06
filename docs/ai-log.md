@@ -23,3 +23,15 @@
 | What it produced | Explanations of the diagram requirements, examples of Mermaid code, feedback and suggested corrections to the class diagram, ERD, mapping table and business rule. I reviewed the suggestions and used them to improve my documentation |
 | How I checked | Compared my diagrams and documentation with the Lab 2 checklist and grading criteria; reviewed the suggested corrections and checked that the class names and business rules remained consistent with Lab 1 |
 | Result | The Lab 2 structure and data documentation was reviewed and updated according to the assignment requirements |
+
+## Lab 3 — Behavior
+
+| Field | Content |
+|---|---|
+| Tool and model | ChatGPT, GPT-6 |
+| What existed before | Lab 3 assignment PDF, Lab 1 and Lab 2 documentation, and the GitHub repository |
+| What I gave it | The Lab 3 instructions, the UC2 use case specification from Lab 1, and the rental states from Lab 2 |
+| What I asked | To guide me step by step while I prepared the sequence diagram, state machine, state-event table and findings; explain the Lab 3 requirements and help me identify and correct mistakes in my work |
+| What it produced | Explanations of the assignment requirements, Mermaid examples, review comments and suggestions for improving my diagrams and documentation. I used this guidance to prepare and edit the final README in GitHub |
+| How I checked | Checked the README in GitHub Preview, compared it with the Lab 3 checklist and grading criteria with ChatGPT's help, and verified consistency with UC2 from Lab 1 and RentalStatus from Lab 2 |
+| Result | The Lab 3 behavior documentation was reviewed and updated according to the assignment requirements |
