@@ -8,13 +8,13 @@ The application provides a `POST /rentals` endpoint that accepts a customer ID a
 
 The implementation consists of:
 
-| File | Responsibility |
-|---|---|
-| `src/api.py` | HTTP API, rental processing and simulated Payment Provider responses |
-| `src/db.py` | SQLite database creation, tables and demo data |
-| `src/state_machine.py` | Rental state transitions |
-| `tests/test_api.py` | Automated tests for rental operations |
-| `tests/test_state_machine.py` | Automated tests for allowed and rejected state transitions |
+| File | Responsibility | Model it follows |
+|---|---|---|
+| `src/api.py` | HTTP API and rental processing | UC2 use case (Lab 1), sequence diagram (Lab 3), API container (Lab 4) |
+| `src/db.py` | SQLite database creation, tables and demo data | ERD and mapping table (Lab 2), Database container (Lab 4) |
+| `src/state_machine.py` | Rental state transitions | RentalStatus (Lab 2), State Machine and State-Event Table (Lab 3) |
+| `tests/test_api.py` | Automated tests for rental operations | UC2 main scenario and extensions (Lab 1) |
+| `tests/test_state_machine.py` | Automated tests for allowed and rejected transitions | State Machine and State-Event Table (Lab 3) |
 
 The database contains five tables: `customers`, `operators`, `bicycles`, `rentals` and `payments`.
 
@@ -123,6 +123,22 @@ The implemented transitions are:
 | Requested | timeout | — | Cancelled |
 | Active | bicycleReturned | — | Completed |
 | Active | paymentConfirmed | Duplicate confirmation | Active |
+
+```python
+if current_state == "Requested":
+    if event == "paymentConfirmed":
+        if bicycle_available is None:
+            raise ValueError(
+                "Bicycle availability must be provided."
+            )
+        if bicycle_available:
+            return "Active"
+        return "Cancelled"
+    if event == "paymentDeclined":
+        return "Cancelled"
+    if event == "timeout":
+        return "Cancelled"
+```
 
 The function rejects events that are not allowed in the current state by raising `InvalidTransition`.
 
