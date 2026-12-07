@@ -47,3 +47,15 @@
 | What it produced | Explanations of the C4 model and Structurizr DSL, code examples, review comments and suggestions for improving the architecture model, diagrams and documentation. I used this guidance to prepare and update the files in GitHub |
 | How I checked | Opened the workspace in Structurizr Playground, checked that both views rendered correctly, exported the diagrams, and compared the README with the Lab 4 checklist and grading criteria; verified consistency with the previous labs |
 | Result | The Lab 4 architecture documentation was reviewed and updated according to the assignment requirements |
+
+## Lab 5 — Build and Check
+
+| Field | Content |
+|---|---|
+| Tool and model | ChatGPT, GPT-6 |
+| What existed before | Lab 5 assignment PDF, Lab 1–4 documentation, and the existing GitHub repository |
+| What I gave it | The Lab 5 instructions, the UC2 use case specification, the existing sequence diagram, state machine, class diagram and ERD, and information about my implementation |
+| What I asked | To guide me step by step while I implemented the main UC2 operation, created the SQLite database, connected the state machine to the API, prepared automated tests and compared the code with the models from previous labs |
+| What it produced | Explanations of the assignment requirements, step-by-step implementation guidance, code examples, review comments, testing recommendations and a draft of the Lab 5 README. I used this guidance while creating and editing the project files myself |
+| How I checked | Ran the application locally, tested successful and rejected rental requests, checked that rental data remained in the SQLite database after restarting the application, and ran the automated test suite. All 12 tests passed. Also checked the README and the Git status |
+| Result | The UC2 rental operation was implemented and tested locally. The implementation uses SQLite, includes the rental state machine and automated tests, and was compared with the models from Labs 1–4. The Payment Provider is simulated locally |
